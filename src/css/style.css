@@ -1,0 +1,617 @@
+/* style.css - 宝塚チケット管理アプリ */
+
+/* ===== リセット・基本 ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary: #c8407a;
+  --primary-light: #f7d6e8;
+  --primary-dark: #9e2a5c;
+  --accent: #8b1a4a;
+  --bg: #fff8fb;
+  --surface: #ffffff;
+  --text: #2c1a24;
+  --text-muted: #7a5068;
+  --border: #e8c8d8;
+  --today-bg: #fff0f5;
+  --radius: 12px;
+  --shadow: 0 2px 8px rgba(200,64,122,0.10);
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { cursor: pointer; font-family: inherit; }
+
+.hidden { display: none !important; }
+
+/* ===== レイアウト ===== */
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--surface);
+  box-shadow: 0 0 20px rgba(0,0,0,0.08);
+}
+
+/* ===== ヘッダー ===== */
+.app-header {
+  background: var(--primary);
+  color: white;
+  padding: 14px 16px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.app-header h1 {
+  font-size: 17px;
+  font-weight: bold;
+  flex: 1;
+}
+
+#btn-back {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  padding: 2px 6px;
+  margin-right: 4px;
+}
+
+#btn-add-perf {
+  background: white;
+  color: var(--primary);
+  border: none;
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* ===== タブ ===== */
+.tabs {
+  display: flex;
+  background: var(--primary-dark);
+  flex-shrink: 0;
+}
+
+.tab-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.7);
+  padding: 10px 0;
+  font-size: 13px;
+  font-weight: bold;
+  transition: background 0.15s, color 0.15s;
+}
+
+.tab-btn.active {
+  background: var(--bg);
+  color: var(--primary);
+  border-radius: 8px 8px 0 0;
+}
+
+/* ===== スクロール領域 ===== */
+.page {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+/* ===== 予定リスト ===== */
+.list-section { margin-bottom: 20px; }
+
+.list-section-title {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+
+.list-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.list-card:active { transform: scale(0.98); }
+
+.list-card.urgency-today { border-left: 4px solid #e53935; }
+.list-card.urgency-week  { border-left: 4px solid #fb8c00; }
+.list-card.urgency-later { border-left: 4px solid var(--border); }
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.card-status { font-size: 12px; margin-left: auto; font-weight: bold; }
+
+.card-title { font-size: 15px; font-weight: bold; margin-bottom: 2px; }
+.card-group { font-size: 12px; color: var(--text-muted); font-weight: normal; }
+.card-label { font-size: 12px; color: var(--text-muted); }
+.card-date  { font-size: 14px; font-weight: bold; color: var(--primary-dark); margin-top: 2px; }
+.card-link  { display: inline-block; font-size: 12px; color: var(--primary); margin-top: 6px; }
+
+.badge {
+  font-size: 11px;
+  font-weight: bold;
+  padding: 2px 7px;
+  border-radius: 10px;
+}
+.badge-today    { background: #fde8e8; color: #c62828; }
+.badge-tomorrow { background: #fff3e0; color: #e65100; }
+.badge-week     { background: #fff8e1; color: #f57f17; }
+
+.empty-msg {
+  text-align: center;
+  color: var(--text-muted);
+  margin-top: 40px;
+  line-height: 1.8;
+}
+
+/* ===== 公演詳細 ===== */
+.detail-header {
+  margin-bottom: 12px;
+}
+
+#detail-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--accent);
+}
+
+#detail-meta {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.detail-actions {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 16px;
+}
+
+.btn-sm {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.btn-primary {
+  background: var(--primary);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 13px;
+  color: white;
+  font-weight: bold;
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+  margin-bottom: 10px;
+}
+
+/* ===== ルートカード ===== */
+.route-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+
+.route-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.route-category {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--primary-dark);
+  background: var(--primary-light);
+  padding: 2px 10px;
+  border-radius: 10px;
+}
+
+.route-actions { margin-left: auto; display: flex; gap: 6px; }
+.btn-icon { background: none; border: none; font-size: 16px; padding: 2px 4px; }
+
+.route-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 8px; }
+.route-table th { text-align: left; color: var(--text-muted); width: 80px; padding: 3px 0; font-weight: normal; }
+.route-table td { font-weight: bold; color: var(--text); padding: 3px 0; }
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.status-label { font-size: 13px; font-weight: bold; }
+
+.btn-status-next, .btn-status-lost {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 4px 12px;
+  font-size: 12px;
+}
+
+.btn-status-lost { background: #888; }
+
+/* ===== カレンダー ===== */
+.cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0 12px;
+}
+
+.cal-nav button {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--primary);
+  padding: 0 10px;
+}
+
+.cal-title { font-size: 16px; font-weight: bold; color: var(--accent); }
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.cal-dow {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: bold;
+  padding-bottom: 4px;
+}
+
+.cal-dow-sat { color: #1a5fa8; }
+
+.cal-cell {
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 2px 2px;
+  cursor: pointer;
+  background: var(--surface);
+  transition: background 0.1s;
+}
+
+.cal-cell:active { background: var(--primary-light); }
+.cal-empty { background: none; border: none; cursor: default; }
+.cal-today { background: var(--today-bg); border-color: var(--primary); }
+.cal-sun .cal-day-num { color: #c62828; }
+.cal-sat .cal-day-num { color: #1a5fa8; }
+
+.cal-day-num {
+  font-size: 12px;
+  display: block;
+  text-align: center;
+  font-weight: bold;
+}
+
+.cal-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 2px;
+}
+
+.cal-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+  display: inline-block;
+}
+
+.cal-dot.cat-友の会      { background: #c8407a; }
+.cal-dot.cat-チケットサイト { background: #1a5fa8; }
+.cal-dot.cat-企業協賛    { background: #2a7a2a; }
+
+.cal-event-detail {
+  margin-top: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+
+.cal-detail-date { font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
+.cal-detail-item {
+  font-size: 13px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cal-detail-item:last-child { border-bottom: none; }
+
+.badge-cat {
+  font-size: 11px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  padding: 1px 6px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+/* ===== モーダル ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(44,26,36,0.4);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.modal {
+  background: var(--surface);
+  border-radius: 20px 20px 0 0;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: 20px 16px 32px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.modal-header h2 { font-size: 16px; font-weight: bold; flex: 1; }
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: var(--text-muted);
+  padding: 0 4px;
+}
+
+/* ===== フォーム ===== */
+.form-group { margin-bottom: 14px; }
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: 2px solid var(--primary);
+  border-color: var(--primary);
+}
+
+.form-row { display: flex; gap: 10px; }
+.form-row .form-group { flex: 1; }
+
+.form-submit {
+  width: 100%;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+.btn-parse {
+  background: none;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 6px;
+}
+
+.parse-summary {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  line-height: 1.8;
+}
+
+.parse-item {
+  display: block;
+  background: var(--primary-light);
+  border-radius: 6px;
+  padding: 2px 8px;
+  margin-top: 2px;
+}
+
+.form-section-label {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--primary-dark);
+  margin: 16px 0 10px;
+  border-left: 3px solid var(--primary);
+  padding-left: 8px;
+}
+
+/* ===== 公演一覧 ===== */
+.perf-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.perf-card-header {
+  background: var(--primary-light);
+  padding: 10px 14px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.perf-card-title {
+  font-size: 15px;
+  font-weight: bold;
+  color: var(--accent);
+}
+
+.perf-card-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.perf-card-period {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.perf-routes {
+  padding: 4px 0;
+}
+
+.perf-route-row {
+  display: grid;
+  grid-template-columns: 5.5em 3.5em 1fr auto;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.perf-route-row:last-child { border-bottom: none; }
+
+.perf-route-row.route-row-today    { background: #fff5f5; }
+.perf-route-row.route-row-tomorrow { background: #fffaf0; }
+.perf-route-row.route-row-week     { background: #fffef5; }
+
+.route-row-cat {
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--primary-dark);
+  background: var(--primary-light);
+  padding: 2px 6px;
+  border-radius: 8px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.route-row-status {
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.route-row-next {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.route-row-next strong {
+  color: var(--text);
+  display: block;
+}
+
+.route-row-done {
+  color: #aaa;
+}
+
+.route-row-link {
+  font-size: 12px;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.perf-no-route {
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 8px 14px;
+}
+
+.perf-card-detail-btn {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  border-top: 1px solid var(--border);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: bold;
+  padding: 9px 14px;
+  text-align: right;
+}
